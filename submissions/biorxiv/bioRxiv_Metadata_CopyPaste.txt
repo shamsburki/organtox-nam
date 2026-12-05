@@ -1,0 +1,43 @@
+=== BIORXIV SUBMISSION PORTAL COPY-PASTE METADATA ===
+Portal URL: https://submit.biorxiv.org
+
+1. MANUSCRIPT TYPE:
+   New Results
+
+2. PRIMARY SUBJECT AREA (choose one):
+   Bioinformatics
+   (Alternative strong fit: Pharmacology and Toxicology)
+
+3. TITLE (71 characters):
+   Failure modes of virtual cell models in human organ toxicity prediction
+
+4. ABSTRACT (142 words, plain text ready to paste):
+   Replacing animal preclinical toxicology with human-relevant computational models is a central objective of the 2025 US Food and Drug Administration New Approach Methodologies roadmap. Generative virtual cell models trained on cancer perturbation atlases offer a route to simulate human organ responses from chemical structure, yet their reliability in adult primary tissues and unseen clinical drugs remains unverified. Here we evaluate CellGemma across 19 adult human cell lineages spanning six organs and five clinical toxicity cohorts covering 891 FDA-regulated small molecules. We identify four failure modes: silent decoding collapse predicted paradoxically by higher overlap with cancer training profiles, cancer-line dedifferentiation drift across fluent outputs, absence of cross-organ tissue specificity, and lexical reliance on English drug names for unseen molecules. Across all five organs, CellGemma trailed multi-fingerprint chemistry models and degraded accuracy when fused naively, establishing concrete regulatory validation benchmarks for next-generation virtual cells.
+
+5. AUTHOR:
+   First/Given Name: Shams Ur
+   Last/Family Name: Rehman
+   Suffix / Degree: MBBS
+   Affiliation: Consultant Nephrologist, Southend University Hospital, Mid and South Essex NHS Trust, United Kingdom
+   Corresponding Author: Yes
+   (Tip: link your free ORCID iD if you have one, or create one in 1 minute at https://orcid.org)
+
+6. LICENSE RECOMMENDATION:
+   CC-BY 4.0 International (allows maximum citation & reuse with attribution; compatible with both NEJM AI and Nature Biotechnology)
+   (Alternative: CC-BY-NC 4.0 if you prefer non-commercial restriction)
+
+7. COMPETING INTEREST STATEMENT:
+   The author declares no competing financial or non-financial interests.
+
+8. FUNDING STATEMENT:
+   This study received no external funding.
+
+9. DATA AVAILABILITY STATEMENT:
+   All datasets analyzed in this study are publicly accessible without restricted access (FDA NCTR DILIrank 2.0, FDA NCTR DICTrank, ChEMBL v34, OpenFDA, CZ CELLxGENE Census 2025-11-08, KPMP, Open Targets Platform v26.9, Tahoe-100M, and google/cellgemma-e4b). Complete harmonized drug tables, exact bfloat16 prediction archives, Source Data, Supplementary Tables, and reproducible scripts are publicly available under an MIT license at https://github.com/shamsburki/organtox-nam.
+
+10. AI-ASSISTED TECHNOLOGIES DISCLOSURE (for bioRxiv screening checkbox/text box):
+    Large language model coding and editorial assistants were used to help write Python data-processing scripts and check formatting/grammar. All hypotheses, computational runs, statistical audits, citations, and clinical conclusions were independently verified by the author.
+
+11. FILES TO UPLOAD:
+    - Main Manuscript PDF (single combined file): OrganTox_NAM_bioRxiv_Preprint.pdf
+    - Optional Supplemental Material: bioRxiv_Supplementary_Tables.xlsx
