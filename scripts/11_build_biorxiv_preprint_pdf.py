@@ -154,19 +154,32 @@ def build_biorxiv_html() -> str:
             ref_items.append(f"<li>{md_inline_to_html(m.group(2))}</li>")
     refs_html = "<ol class=\"refs\">" + "\n".join(ref_items) + "</ol>"
 
-    # Embed all 4 Nature-style clean figures (lowercase a/b/c matching Fig. 1-4 legends!)
+    # Build individual inline figure HTML cards (Nature-style lowercase a/b/c matching Fig. 1-4 legends)
     nbt_figs = OX_ROOT / "submissions" / "nature_biotechnology" / "figures"
-    figs_html_parts = []
+    fig_html_map: dict[int, str] = {}
     for idx in range(1, 5):
         img_uri = (nbt_figs / f"Fig{idx}.png").resolve().as_uri()
         leg_html = md_inline_to_html(legends[idx - 1]) if idx - 1 < len(legends) else f"<strong>Fig. {idx}.</strong>"
-        figs_html_parts.append(
-            f'<div class="figure-page">'
+        fig_html_map[idx] = (
+            f'<figure class="inline-figure">'
             f'<img src="{img_uri}" alt="Figure {idx}" />'
-            f'<p class="fig-caption">{leg_html}</p>'
-            f'</div>'
+            f'<figcaption class="fig-caption">{leg_html}</figcaption>'
+            f'</figure>'
         )
-    figs_html = "\n".join(figs_html_parts)
+
+    # Inject Figures 1-4 inline inside Results in strict numerical order
+    results_and_disc_html = block_to_html(results_and_disc)
+    inline_anchors = [
+        ("<h3>Five-organ clinical toxicity benchmark</h3>", 1),
+        ("<h3>Mechanistic blindspots and drift</h3>", 2),
+        ("<h3>Name blinding and tissue specificity</h3>", 3),
+        ("<h2>Discussion</h2>", 4),
+    ]
+    for anchor, fig_idx in inline_anchors:
+        assert anchor in results_and_disc_html, f"Missing anchor {anchor}"
+        results_and_disc_html = results_and_disc_html.replace(
+            anchor, f"{fig_html_map[fig_idx]}\n{anchor}", 1
+        )
 
     # Transparent AI-assistance disclosure required by bioRxiv/openRxiv & medical journals
     ai_disclosure_html = (
@@ -345,29 +358,28 @@ def build_biorxiv_html() -> str:
     margin: 4pt 0 12pt 0;
     text-align: left;
   }}
-  .figures-section {{
-    page-break-before: always;
-    break-before: page;
-  }}
-  .figure-page {{
+  .inline-figure {{
     break-inside: avoid;
     page-break-inside: avoid;
-    margin: 0 0 18pt 0;
-    padding-bottom: 10pt;
-    border-bottom: 0.5pt solid #e2e8f0;
+    margin: 12pt 0 14pt 0;
+    padding: 8pt 9pt 7pt 9pt;
+    border: 0.6pt solid #cbd5e1;
+    border-radius: 2pt;
+    background: #ffffff;
   }}
-  .figure-page img {{
+  .inline-figure img {{
     width: 100%;
     height: auto;
     display: block;
-    margin: 0 auto 7pt auto;
+    margin: 0 auto 6pt auto;
   }}
   .fig-caption {{
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 8.4pt;
-    line-height: 1.38;
+    font-size: 8.2pt;
+    line-height: 1.36;
     color: #1e293b;
     text-align: left;
+    margin: 0;
   }}
   ol.refs {{
     font-family: Arial, Helvetica, sans-serif;
@@ -400,7 +412,7 @@ def build_biorxiv_html() -> str:
   {block_to_html(intro_text)}
 
   <h2>Results</h2>
-  {block_to_html(results_and_disc)}
+  {results_and_disc_html}
 
   <h2>Methods</h2>
   {block_to_html(methods_block)}
@@ -408,11 +420,6 @@ def build_biorxiv_html() -> str:
 
   <h2>References</h2>
   {refs_html}
-
-  <div class="figures-section">
-    <h2>Figures</h2>
-    {figs_html}
-  </div>
 </body>
 </html>
 """
