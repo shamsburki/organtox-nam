@@ -1,0 +1,20 @@
+lineage_id,organ,lineage_class,n_donors,n_cells_used,mean_jaccard_tahoe_top1000,max_jaccard_tahoe_top1000,mean_overlap_tahoe_top1000,n_ribo_in_top1000,n_mito_in_top1000,n_in_tahoe_mean_delta
+heart_endocardial,heart,vascular_mesenchymal,15,1200,0.2424,0.269,0.39,32,12,996
+kidney_podocyte,kidney,vascular_mesenchymal,15,1200,0.2224,0.2376,0.3638,2,0,995
+brain_microglia,brain,hematopoietic_immune,15,1200,0.2221,0.2353,0.3634,7,1,996
+kidney_tal,kidney,epithelial_parenchyma,15,1200,0.2204,0.2384,0.361,0,0,994
+heart_fibroblast,heart,vascular_mesenchymal,15,1200,0.2141,0.2323,0.3526,65,12,996
+kidney_proximal_tubule,kidney,epithelial_parenchyma,15,1200,0.2096,0.2293,0.3464,3,0,996
+liver_cholangiocyte,liver,epithelial_parenchyma,4,289,0.1972,0.2232,0.3292,77,11,994
+kidney_endothelial,kidney,vascular_mesenchymal,15,1200,0.1798,0.194,0.3046,76,13,995
+brain_astrocyte,brain,excitable_parenchyma,15,1200,0.1673,0.1955,0.2864,2,0,995
+heart_cardiomyocyte,heart,excitable_parenchyma,15,1200,0.1639,0.1806,0.2816,1,9,995
+brain_glut_neuron,brain,excitable_parenchyma,15,1200,0.1443,0.1641,0.252,2,2,998
+lung_at2,lung,epithelial_parenchyma,15,1200,0.1216,0.1331,0.2168,79,12,995
+marrow_cd4_tcell,bone marrow,hematopoietic_immune,15,1200,0.0996,0.1167,0.181,81,11,996
+liver_kupffer,liver,hematopoietic_immune,15,1088,0.0981,0.108,0.1786,81,13,994
+liver_lsec,liver,vascular_mesenchymal,15,1104,0.0897,0.0959,0.1646,81,13,995
+kidney_pt_scrna_kpmp,kidney,epithelial_parenchyma,20,1500,0.0859,0.0935,0.1582,81,13,993
+marrow_gmp,bone marrow,hematopoietic_immune,15,1200,0.0845,0.0965,0.1558,81,11,994
+marrow_erythroid_prog,bone marrow,hematopoietic_immune,15,1200,0.0812,0.0947,0.1502,81,11,994
+liver_hepatocyte_z3,liver,epithelial_parenchyma,15,1200,0.0654,0.0718,0.1228,80,13,992

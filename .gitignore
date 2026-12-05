@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+# Regenerable large prompt JSONLs (rebuilt deterministically by scripts/03 and scripts/06)
+data/prompts/*.jsonl
+# Keep merged 1950 archive in predictions/; ignore split intermediate prediction shards
+data/predictions/stage3_colab_1169_preds.jsonl
+data/predictions/stage3_local_781_preds.jsonl
+# Legacy early draft folder superseded by submissions/nejm_ai and submissions/nature_biotechnology
+manuscript/
